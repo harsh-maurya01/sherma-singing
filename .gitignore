@@ -1,0 +1,14 @@
+/build/
+/assets/
+*.exe
+*.dll
+*.pdb
+*.wav
+*.mp4
+*.png
+*.gif
+*.mp3
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini
