@@ -1,52 +1,46 @@
 # Sherma Mirror
 
-A tiny Windows desktop companion built with C# and WPF. Drag the character around, flip its direction mid-animation, or double-click to play a looping sound. The app starts muted and runs offline.
+A small, transparent Windows desktop companion with a four-pose animation, optional singing and a horizontal mirror toggle. Built with C# and WPF.
 
-## Build with your own artwork
+## Build your own copy
 
-Use 64-bit Windows with .NET Framework 4.x, WPF and PowerShell. The build uses the .NET Framework compiler directly.
+1. Extract the entire ZIP. Keep the assets folder beside Sherma.cs and Build.cmd.
+2. Double-click **Build.cmd**. You can open it in a text editor first to review the compiler command.
+3. Open the **build** folder and double-click **ShermaMirror.exe**.
 
-1. Create an `assets` folder beside `build.ps1`.
-2. Add four transparent PNGs named `0.png`, `1.png`, `2.png`, and `3.png`. Keep the canvas size and foot position consistent. An 8:7 canvas fits the window. Frames play in order about 12 times per second in total.
-3. Add a PCM WAV file named `song.wav`. Use a clip that loops cleanly.
-4. Open PowerShell in the repository folder and run the following commands.
+Requires 64-bit Windows with .NET Framework 4.x, WPF and the included framework C# compiler. The build runs offline. No Visual Studio, FFmpeg, video download or administrator access is needed. The script only compiles the app. It does not start it or install anything.
 
-~~~powershell
-.\build.ps1 -Test
-.\build\ShermaMirror.exe
-~~~
-
-Use `-Assets 'C:\path to\art'` to specify another folder. Close the running executable before rebuilding. The executable embeds the assets, so you can move it after compilation.
-
-## Optional local video build
-
-The original animation uses a specific 720 x 1280, 30 fps portrait clip of Sherma singing. If you have that clip and FFmpeg available locally, run the following command with your own file path.
-
-~~~powershell
-.\build.ps1 -Video 'C:\clips\sherma.mp4' -Test
-~~~
-
-If FFmpeg is outside PATH, add `-FFmpeg 'C:\tools\ffmpeg.exe'`. The script takes zero-based frames 210, 212, 206 and 208 in playback order, crops a 720 x 630 area beginning at (0, 290), and extracts the audio. The outline mask in `Sherma.cs` depends on this exact framing. Use the PNG build for other characters or different edits of the video.
+The generated executable contains the artwork and audio. Move it anywhere after building. Quit the widget before rebuilding in the same folder.
 
 ## Controls
 
-| Action | Result |
+| Gesture | Action |
 | --- | --- |
-| Drag | Move the widget |
-| Double-click | Play or mute the audio |
-| Right-click > Mirror direction | Flip horizontally without restarting the loop |
-| Right-click > Pause animation | Freeze the current pose independently of audio |
+| Drag | Move Sherma |
+| Double-click | Start or mute the singing loop |
+| Right-click > Mirror direction | Face left or right without interrupting playback |
+| Right-click > Pause animation | Freeze or resume the animation independently of sound |
 | Right-click > Size | Choose one of five sizes |
-| Right-click > Always on top | Toggle window pinning |
-| Right-click > Reset position | Return to the lower right of the primary desktop |
-| Right-click > Quit Sherma | Exit |
+| Right-click > Always on top | Toggle pinning |
+| Right-click > Reset position | Return to the bottom right |
+| Right-click > Quit Sherma | Close the widget |
 
-Settings last for the current session. The `-Test` switch loads the sound without playing it and checks animation, mirroring, pausing, resizing, pinning and closing. For a manual check, drag the character while audio is enabled and flip it in both directions.
+Sherma starts muted and facing right. Settings reset when you quit.
 
-## Contributing
+## How it works
 
-Keep code changes separate from local assets. Run the smoke test and describe any manual checks in your pull request. If you change the menu order, update the menu indexes in the smoke test.
+Sherma.cs uses a transparent WPF window. The four 720 x 630 source crops in assets/ are in playback order. The code isolates Sherma using an outline mask specific to these poses. The included song.wav plays locally. No network connection or account is used.
 
-## License and credits
+Optional smoke test from PowerShell after building:
 
-The source code and build script use the [MIT License](LICENSE). This is an unofficial fan project inspired by Team Cherry's *Hollow Knight: Silksong*. Sherma, game artwork, video and audio are excluded from this repository and its license. Supply media you have permission to use. The build folder contains copies of the media, including inside the executable. Keep it private unless you have redistribution rights.
+~~~powershell
+(Start-Process .\build\ShermaMirror.exe -ArgumentList '--test' -Wait -PassThru).ExitCode
+~~~
+
+Zero indicates success. The test loads audio silently and checks animation, mirroring, pause, resume, resizing, pinning and closing.
+
+## Credits and licensing
+
+Unofficial fan project inspired by Team Cherry's Hollow Knight: Silksong. The four crops and audio come from the supplied [Sherma singing clip](https://www.youtube.com/shorts/dUTdEG57_x0).
+
+The MIT license covers the code and build script only. The assets folder contains third-party material and is excluded from that license. This package grants no permission to redistribute the media. Check permissions before sharing this folder or any executable built from it.

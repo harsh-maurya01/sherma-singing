@@ -1,14 +1,7 @@
 /build/
-/assets/
 *.exe
-*.dll
 *.pdb
-*.wav
-*.mp4
-*.png
-*.gif
-*.mp3
+*.dll
 .vs/
-.vscode/
 Thumbs.db
 Desktop.ini

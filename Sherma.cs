@@ -19,11 +19,6 @@ class Sherma : Window
         var src = new FormatConvertedBitmap(
             BitmapFrame.Create(Asset("p" + id), BitmapCreateOptions.None, BitmapCacheOption.OnLoad),
             PixelFormats.Bgra32, null, 0);
-        // Custom transparent sprites bypass the clip-specific outline extraction.
-#if CUSTOM_SPRITES
-        src.Freeze();
-        return src;
-#else
         // The video crop uses dark ink around the silhouette. Flood from outside
         // and inside the gaps between the limbs, keeping the face component.
         const int w = 720, h = 630, n = w * h;
@@ -91,7 +86,6 @@ class Sherma : Window
         var result = BitmapSource.Create(w, h, 96, 96, PixelFormats.Bgra32, null, b, 4 * w);
         result.Freeze();
         return result;
-#endif
     }
     Image view = new Image();
     BitmapSource[] frames = new BitmapSource[4];
@@ -269,3 +263,4 @@ class Sherma : Window
         new Application().Run(new Sherma());
     }
 }
+
